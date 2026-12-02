@@ -3,7 +3,7 @@ const animeSeries = new Map();
 const animeSeasonById = new Map();
 for (const group of window.LUOBAN_ANIME_SEASONS || []) {
   const first = {id:group.combined ? group.rootId + '-s1' : group.rootId, rootId:group.rootId, n:1,
-    label:group.firstLabel || '第一季', year:group.year, sourceUrl:group.sourceUrl};
+    label:group.firstLabel || '第一季', year:group.year, episodeCount:group.episodeCount, sourceUrl:group.sourceUrl};
   const seasons = [first, ...group.seasons.map(season => ({
     ...season, id:group.rootId + '-s' + season.n, rootId:group.rootId
   }))];

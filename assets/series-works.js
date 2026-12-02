@@ -308,5 +308,32 @@ window.LUOBAN_SERIES_WORKS = [
     "sourceUrl": "https://wetv.vip/zh-cn/album/f67kvuwbkdpu68l",
     "comments": [],
     "userRatings": {}
+  },
+  {
+    "id": "ipartment",
+    "title": "爱情公寓",
+    "aliases": [
+      "愛情公寓",
+      "iPartment",
+      "爱情公寓1"
+    ],
+    "year": 2009,
+    "region": "中国",
+    "types": [
+      "国产剧",
+      "搞笑",
+      "恋爱"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/ipartment.jpg",
+    "summary": "一场婚礼把陆展博和林宛瑜带进了爱情公寓。两套相邻的房子里，胡一菲和电台主持人曾小贤天天斗嘴，吕子乔和陈美嘉为省房租假扮情侣。一群年轻人就这样成了彼此的邻居，也成了彼此的家人。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "优酷",
+    "sourceUrl": "https://v.youku.com/v_show/id_XMTE0OTk3MzEy.html?s=cc17d7d6962411de83b1",
+    "comments": [],
+    "userRatings": {}
   }
 ];

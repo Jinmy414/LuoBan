@@ -3363,5 +3363,45 @@ window.LUOBAN_ANIME_SEASONS = [
         "sourceUrl": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=26653"
       }
     ]
+  },
+  {
+    "rootId": "ipartment",
+    "year": 2009,
+    "episodeCount": 20,
+    "sourceUrl": "https://v.youku.com/v_show/id_XMTE0OTk3MzEy.html?s=cc17d7d6962411de83b1",
+    "seasons": [
+      {
+        "n": 2,
+        "label": "第二季",
+        "title": "爱情公寓2",
+        "year": 2011,
+        "episodeCount": 20,
+        "sourceUrl": "https://www.iqiyi.com/dianshiju/aqgyu2.html/"
+      },
+      {
+        "n": 3,
+        "label": "第三季",
+        "title": "爱情公寓3",
+        "year": 2012,
+        "episodeCount": 24,
+        "sourceUrl": "https://www.iqiyi.com/a_19rrk7yi7d.html"
+      },
+      {
+        "n": 4,
+        "label": "第四季",
+        "title": "爱情公寓4",
+        "year": 2014,
+        "episodeCount": 24,
+        "sourceUrl": "https://www.iqiyi.com/a_19rrfxw0ap.html"
+      },
+      {
+        "n": 5,
+        "label": "第五季",
+        "title": "爱情公寓5",
+        "year": 2020,
+        "episodeCount": 36,
+        "sourceUrl": "https://www.iqiyi.com/a_19rrhfl651.html"
+      }
+    ]
   }
 ];
