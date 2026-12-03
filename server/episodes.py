@@ -147,9 +147,18 @@ def install_catalogues(conn, path):
                 if old[0].startswith("seed:") or (not previous and old[1:] == (title, body)):
                     conn.execute("UPDATE episode_lines SET revision=?,title=?,episodes=? WHERE work_id=? AND source=?",
                                  (revision, title, body, *key))
+        replacements = {(item["work"], item["replaces"]): item["source"] for item in lines if "replaces" in item}
         for key in installed - keys:
             old = existing.get(key)
             if old and old[0].startswith("seed:"):
+                replacement = replacements.get(key)
+                if replacement:
+                    for table in ("episode_progress", "episode_opens"):
+                        conn.execute(f"""UPDATE {table} SET source=? WHERE work_id=? AND source=?
+                            AND label IN (SELECT json_extract(e.value, '$.label')
+                                FROM episode_lines l, json_each(l.episodes) e
+                                WHERE l.work_id=? AND l.source=?)""",
+                            (replacement, *key, key[0], replacement))
                 conn.execute("DELETE FROM episode_lines WHERE work_id=? AND source=?", key)
                 conn.execute("DELETE FROM episode_progress WHERE work_id=? AND source=?", key)
                 conn.execute("DELETE FROM episode_opens WHERE work_id=? AND source=?", key)

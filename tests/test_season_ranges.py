@@ -26,6 +26,20 @@ class SeasonRangeTest(unittest.TestCase):
     def line(self, work, source="modu"):
         return self.conn.execute("SELECT * FROM episode_lines WHERE work_id=? AND source=?", (work, source)).fetchone()
 
+    def test_replacement_keeps_same_episode_and_time(self):
+        self.install(self.root)
+        self.conn.execute("INSERT INTO episode_progress VALUES (1,'show','modu','第2集',136)")
+        self.conn.execute("INSERT INTO episode_opens VALUES (2,'show','modu','第3集')")
+        self.conn.commit()
+        new = dict(self.root, source="ikun", replaces="modu", urls=self.urls[:3])
+        self.install(new)
+        self.install(new)
+        self.assertIsNone(self.line("show"))
+        self.assertEqual(self.conn.execute("SELECT * FROM episode_progress").fetchone(),
+                         (1, "show", "ikun", "第2集", 136))
+        self.assertEqual(self.conn.execute("SELECT * FROM episode_opens").fetchone(),
+                         (2, "show", "ikun", "第3集"))
+
     def test_split_preserves_original_revision_progress_and_season_overrides(self):
         self.install(self.root)
         original = self.line("show")
