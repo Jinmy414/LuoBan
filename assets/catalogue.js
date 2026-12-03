@@ -33,7 +33,7 @@ function loadRouteScript(name) {
     };
   });
   routeScripts.set(name, ready);
-  script.src = 'assets/' + name + '.js?v=20261129';
+  script.src = 'assets/' + name + '.js?v=' + (name === 'episodes' ? '20261203-2' : '20261129');
   document.head.append(script);
   return ready;
 }

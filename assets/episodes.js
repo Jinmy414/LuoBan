@@ -271,13 +271,21 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
   const openEpisode = room.querySelector('[data-open-episode]');
   const lines = catalogue.lines.map((line, index) => ({ ...line, displayName: `信号源${index + 1}` }));
   const labels = [...new Set(lines.flatMap(l => l.episodes.map(e => e.label)))];
+  const nonYouTubeLabels = new Set(lines.filter(l => l.source !== 'youtube').flatMap(l => l.episodes.map(e => e.label)));
   const episodeLabel = /^第(\d+)集([上下])?$/;
   const numberedEpisodes = labels.every(label => episodeLabel.test(label));
-  if (numberedEpisodes) {
+  if (numberedEpisodes || (nonYouTubeLabels.size && lines.some(l => l.source === 'youtube'))) {
     const partOrder = label => label.endsWith('上') ? 1 : label.endsWith('下') ? 2 : 0;
-    labels.sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)) || partOrder(a) - partOrder(b));
+    labels.sort((a, b) => {
+      const left = episodeLabel.exec(a), right = episodeLabel.exec(b);
+      if (!left || !right) return Number(!!right) - Number(!!left);
+      return Number(left[1]) - Number(right[1]) || partOrder(a) - partOrder(b);
+    });
   }
-  picker.innerHTML = labels.map((label, i) => `<option value="${i}">${escapeHTML(label)}</option>`).join('');
+  picker.innerHTML = labels.map((label, i) => {
+    const suffix = nonYouTubeLabels.size && !nonYouTubeLabels.has(label) ? ' · YouTube' : '';
+    return `<option value="${i}">${escapeHTML(label)}${suffix}</option>`;
+  }).join('');
   const issues = labels.map(label => /^第(\d+)期(?:[上下])?$/.exec(label));
   const collectionCount = labels.filter(label => /合集|合辑/.test(label)).length;
   if (issues.every(Boolean)) {

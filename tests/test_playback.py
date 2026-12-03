@@ -52,7 +52,15 @@ class PlaybackTest(unittest.TestCase):
         self.assertNotIn("sequential", episode_summary({"第1集上","第2集"}))
         self.assertNotIn("sequential", episode_summary({"第1集","第3集"}))
         index = lambda: self.client.get("/api/playback-summary").json
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("DELETE FROM episode_lines WHERE work_id=? AND source!='youtube'", (self.key,))
         self.assertEqual(index()["works"][self.key], {"episodes":26, "sequential":True, "youtubeOnly":True})
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("INSERT INTO episode_lines VALUES (?, 'modu', 'test', '国内分集', ?)",
+                         (self.key, '[{"label":"第1集","url":"https://example.org/1.m3u8"}]'))
+        lines = self.client.get("/api/episodes/" + self.key).json["lines"]
+        self.assertEqual([line["source"] for line in lines], ["modu", "youtube"])
+        self.assertEqual(index()["works"][self.key], {"episodes":26, "sequential":True})
         with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("DELETE FROM episode_lines WHERE work_id=?", (self.key,))
         self.assertNotIn(self.key, index()["works"])

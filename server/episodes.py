@@ -224,7 +224,8 @@ def mount(app, db, active_user, admin, now, fail, seed_ids, official_links, stat
             if not published(key):
                 return fail("这部作品尚未公开。", 404)
             user = active_user()
-            rows = db().execute("SELECT * FROM episode_lines WHERE work_id=? ORDER BY rowid", (key,))
+            rows = db().execute(
+                "SELECT * FROM episode_lines WHERE work_id=? ORDER BY source='youtube', rowid", (key,))
             lines = [dict(source=r["source"], name=SOURCES[r["source"]][0], title=r["title"], revision=r["revision"],
                           episodes=json.loads(r["episodes"])) for r in rows]
             progress = db().execute("SELECT source,label,seconds FROM episode_progress WHERE user_id=? AND work_id=?",
