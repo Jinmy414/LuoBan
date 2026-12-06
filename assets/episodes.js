@@ -247,24 +247,29 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
   if (!room) return;
   room.hidden = false;
   const cover = safeImage(work.coverImage);
-  room.innerHTML = `<div class="episode-player-head"><h2>站内播放</h2><span data-count></span></div>
+  room.innerHTML = `<div class="episode-player-head"><h2>站内播放</h2><span data-count></span>
+      <button type="button" class="studio-action episode-cast-button" data-cast hidden>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6M3 12a9 9 0 0 1 9 9M3 16a5 5 0 0 1 5 5M3 20v1h1"/></svg><span>投屏</span>
+      </button></div>
+    <div class="episode-feedback" data-cast-note role="status"></div>
     <div class="episode-stage">
       <button type="button" class="episode-preview" data-play-episodes>
         ${cover ? `<img src="${escapeHTML(cover)}" alt="">` : ''}
         <span class="episode-preview-content"><span class="episode-play-icon" aria-hidden="true">▶</span>
           <strong data-play-label></strong></span>
       </button>
-      <video hidden controls playsinline preload="none" aria-label="${escapeHTML(work.title)}"></video>
+      <video hidden controls playsinline x-webkit-airplay="allow" preload="none" aria-label="${escapeHTML(work.title)}"></video>
+      <div class="episode-cast-panel" data-cast-panel hidden><span>正在投屏到</span><strong></strong><button class="studio-action" type="button">暂停</button></div>
     </div>
     <div class="episode-player-controls"><label>信号源<select name="line"></select></label>
     <label><span data-pick-label>选集</span><select name="episode"></select></label><button type="button" class="studio-action" data-next>下一集</button></div>
-    <div class="episode-feedback" role="status"></div>
+    <div class="episode-feedback" data-playback-note role="status"></div>
     <a class="text-link" data-open-episode hidden target="_blank" rel="noopener noreferrer"></a>`;
   const video = room.querySelector('video'),
     source = room.querySelector('[name=line]'),
     picker = room.querySelector('[name=episode]');
   const next = room.querySelector('[data-next]'),
-    feedback = room.querySelector('[role=status]');
+    feedback = room.querySelector('[data-playback-note]');
   const preview = room.querySelector('[data-play-episodes]');
   const stage = room.querySelector('.episode-stage');
   const playLabel = room.querySelector('[data-play-label]');
@@ -321,6 +326,46 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     stopped = false,
     attaching = false;
   const accountId = activeAccount?.id;
+  let casting;
+  function castItem(chosenLine, episode) {
+    return { url: episode.url, title: work.title + ' · ' + episode.label };
+  }
+  loadRouteScript('casting').then(() => {
+    if (stopped) return;
+    casting = bindEpisodeCasting(room, video, {
+      current: () => entry && !episodeEmbedProviders[line.source] ? castItem(line, entry) : null,
+      position: () => position() || resume,
+      shouldPlay: () => !preview.hidden ? !video.paused : true,
+      prepareAirPlay() {
+        if (!preview.hidden) preview.click();
+      },
+      persist,
+      handoff() {
+        generation++;
+        release();
+        preview.hidden = true;
+        video.hidden = true;
+        attaching = false;
+        hasPlayed = true;
+        report('');
+      },
+      returnToPage(seconds, play) {
+        if (play) start(line, entry.label, seconds);
+        else {
+          generation++;
+          release();
+          preview.hidden = false;
+          video.hidden = true;
+          select(line, entry.label, seconds);
+        }
+      },
+      next() {
+        if (missingBeforeNext || next.disabled) return false;
+        advance();
+        return true;
+      }
+    });
+  }).catch(() => {});
   function report(message, retry = false) {
     feedback.textContent = message;
     if (retry) {
@@ -333,7 +378,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     }
   }
   function position() {
-    const time = frame ? (youtubePlayer?.getCurrentTime?.() ?? 0) - clipStart : video.currentTime;
+    const time = casting?.position ?? (frame ? (youtubePlayer?.getCurrentTime?.() ?? 0) - clipStart : video.currentTime);
     return Number.isFinite(time) ? Math.max(0, Math.floor(time)) : 0;
   }
   function persist() {
@@ -361,7 +406,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
         }
       });
   }
-  function release() {
+  function release(keepAirPlay = false) {
     attaching = true;
     clearTimeout(loadTimer);
     clearInterval(youtubeTimer);
@@ -370,11 +415,13 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     clipStart = 0;
     frame?.remove();
     frame = null;
-    video.pause();
+    if (!keepAirPlay) video.pause();
     hls?.destroy();
     hls = null;
-    video.removeAttribute('src');
-    if (!video.hidden) video.load();
+    if (!keepAirPlay) {
+      video.removeAttribute('src');
+      if (!video.hidden) video.load();
+    }
     hasPlayed = false;
     recorded = -1;
   }
@@ -382,6 +429,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     persist();
     stopped = true;
     generation++;
+    casting?.dispose();
     release();
     room.hidden = true;
     room.replaceChildren();
@@ -442,12 +490,13 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     }
     next.textContent = missingBeforeNext ? missingBeforeNext + '，跳至' + following : nextLabel;
     playLabel.textContent = seconds > 0 ? '续看' + entry.label + ' · ' + episodeTime(seconds) : '播放' + entry.label;
+    casting?.update();
   }
   function choices(label) {
     return lines.filter(l => l.episodes.some(e => e.label === label && !failed.has(e.url)));
   }
   function unavailable(token) {
-    if (stopped || generation !== token || attaching) return;
+    if (stopped || generation !== token || attaching || casting?.active) return;
     if (!navigator.onLine) {
       clearTimeout(loadTimer);
       report('网络已断开，连接后可以重试。', true);
@@ -466,6 +515,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     select(line, entry.label, seconds);
     video.hidden = true;
     preview.hidden = false;
+    casting?.update();
     playLabel.textContent = '重新检测' + entry.label;
     report('本集信号源暂时无法播放，可以重新检测或选择其他集。');
   }
@@ -484,10 +534,11 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
   async function start(chosenLine, label, seconds) {
     persist();
     const token = ++generation;
-    release();
+    release(video.webkitCurrentPlaybackTargetIsWireless && !episodeEmbedProviders[chosenLine.source]);
     select(chosenLine, label, seconds);
     preview.hidden = true;
     video.hidden = false;
+    casting?.update();
     report('正在连接' + line.displayName + '…');
     if (episodeEmbedProviders[line.source]) {
       video.hidden = true;
@@ -542,6 +593,14 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
       return;
     }
     try {
+      // AirPlay needs the public playlist URL, not an MSE object URL local to the phone.
+      if (typeof video.webkitShowPlaybackTargetPicker === 'function' && video.canPlayType('application/vnd.apple.mpegurl')) {
+        attaching = false;
+        video.src = entry.url;
+        loadTimer = setTimeout(() => { if (video.readyState < 2) unavailable(token); }, 20000);
+        tryPlay(token);
+        return;
+      }
       const hasMediaSource = window.MediaSource || window.ManagedMediaSource;
       const Hls = hasMediaSource ? await loadHlsLibrary() : null;
       if (token !== generation || stopped) return;
@@ -598,6 +657,21 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     if (video.error) unavailable(generation);
   };
   function choose(chosenLine, label, seconds) {
+    if (casting?.active) {
+      // Keep both selectors on the active TV media until the receiver accepts the replacement.
+      picker.value = String(labels.indexOf(entry.label));
+      source.value = line.source;
+      if (episodeEmbedProviders[chosenLine.source]) {
+        casting.end(() => start(chosenLine, label, seconds));
+      } else {
+        const selected = chosenLine.episodes.find(e => e.label === label);
+        casting.switchTo(castItem(chosenLine, selected), seconds, () => {
+          recorded = -1;
+          select(chosenLine, label, seconds);
+        });
+      }
+      return;
+    }
     if (preview.hidden) start(chosenLine, label, seconds);
     else select(chosenLine, label, seconds);
   }
@@ -606,6 +680,11 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     const selected = available.includes(line) ? line : available[0];
     if (selected) { report(''); choose(selected, label, 0); }
     else {
+      if (casting?.active) {
+        picker.value = String(labels.indexOf(entry.label));
+        report('所选分集暂时没有可用信号源。');
+        return;
+      }
       const original = lines.find(l => l.episodes.some(e => e.label === label));
       persist();
       generation++;
@@ -613,6 +692,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
       select(original, label, 0);
       video.hidden = true;
       preview.hidden = false;
+      casting?.update();
       playLabel.textContent = '重新检测' + label;
       report('本集信号源暂时无法播放。');
     }

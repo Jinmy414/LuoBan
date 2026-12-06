@@ -77,7 +77,8 @@ class AccountsTest(unittest.TestCase):
         for path in ["/", "/api/session", "/missing"]:
             with self.client.get(path) as response:
                 policy = response.headers["Content-Security-Policy"]
-                for directive in ["script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/",
+                for directive in ["script-src 'self' https://www.gstatic.com/cv/js/sender/v1/cast_sender.js "
+                                  "https://www.gstatic.com/eureka/clank/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/",
                                   "style-src 'self'", "frame-ancestors 'none'", "base-uri 'none'"]:
                     self.assertIn(directive, policy.split("; "))
                 self.assertNotIn("unsafe-inline", policy)

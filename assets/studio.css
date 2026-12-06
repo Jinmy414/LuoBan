@@ -165,6 +165,11 @@ body:has(.studio-dialog[open]) { overflow: hidden; }
 .episode-room { scroll-margin-top:105px; padding:clamp(14px,3vw,25px); border:1px solid var(--line); border-radius:22px; margin:0 0 24px; background:white; }
 .episode-player-head h2 { flex:1; margin:0; font-size:21px; }
 .episode-player-head [data-count] { color:var(--muted); font-size:14px; }
+.episode-cast-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; }
+.episode-cast-button[hidden] { display:none; }
+.episode-cast-panel { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:8px; color:white; background:#162b26; }
+.episode-cast-panel strong { font-size:clamp(18px,3vw,28px); }
+.episode-cast-panel button { margin-top:6px; }
 .episode-stage { position:relative; isolation:isolate; aspect-ratio:16/9; overflow:hidden; border-radius:14px; margin:12px 0 16px; background:#12231e; }
 .episode-stage.youtube-stage { width:100%; min-height:200px; }
 .episode-stage iframe { border:0; }
