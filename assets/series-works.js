@@ -335,5 +335,88 @@ window.LUOBAN_SERIES_WORKS = [
     "sourceUrl": "https://v.youku.com/v_show/id_XMTE0OTk3MzEy.html?s=cc17d7d6962411de83b1",
     "comments": [],
     "userRatings": {}
+  },
+  {
+    "id": "adolescence-2025",
+    "title": "混沌少年时",
+    "aliases": [
+      "Adolescence",
+      "混沌少年時"
+    ],
+    "year": 2025,
+    "region": "欧美",
+    "types": [
+      "英剧",
+      "剧情",
+      "犯罪"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/adolescence-2025.jpg",
+    "summary": "清晨，警方闯进米勒家，逮捕了十三岁的杰米。一名同校女生遇害后，父亲、同学和心理学家各自试着弄清发生了什么。四集分别用一段长镜头讲述。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "Netflix",
+    "sourceUrl": "https://www.netflix.com/title/81756069",
+    "comments": [],
+    "userRatings": {}
+  },
+  {
+    "id": "the-day-of-the-jackal-2024",
+    "title": "豺狼的日子",
+    "aliases": [
+      "The Day of the Jackal",
+      "豺狼的日子 第一季",
+      "豺狼之日"
+    ],
+    "year": 2024,
+    "region": "欧美",
+    "types": [
+      "英剧",
+      "悬疑",
+      "犯罪"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/the-day-of-the-jackal-2024.jpg",
+    "summary": "一次远距离刺杀，让英国情报人员比安卡追上了职业杀手“豺狼”的踪迹。两人在欧洲数国之间追逐，也都试图把工作留在家门之外。埃迪·雷德梅恩与拉什纳·林奇主演。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "Sky Atlantic",
+    "sourceUrl": "https://www.sky.com/watch/the-day-of-the-jackal/season-1-guide",
+    "comments": [],
+    "userRatings": {}
+  },
+  {
+    "id": "interstellar-2014",
+    "title": "星际穿越",
+    "aliases": [
+      "Interstellar",
+      "星際穿越",
+      "星際效應",
+      "星际效应",
+      "星际启示录"
+    ],
+    "year": 2014,
+    "region": "欧美",
+    "types": [
+      "电影",
+      "科幻",
+      "冒险",
+      "剧情"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/interstellar-2014.jpg",
+    "summary": "地球的庄稼接连枯死，前飞行员库珀离开女儿墨菲，穿过虫洞寻找适合人类居住的星球。在遥远的星系里，他度过的几个小时，可能就是女儿在地球上的许多年。克里斯托弗·诺兰执导。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "派拉蒙影业",
+    "sourceUrl": "https://www.paramountpictures.com/movies/interstellar",
+    "comments": [],
+    "userRatings": {}
   }
 ];

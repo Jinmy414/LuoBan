@@ -54,6 +54,7 @@ function seasonPlaybackSummary(id, season) {
   if (!hasPlaybackSummaries()) return {playable:false, text:''};
   const item = playbackSummaries[id];
   if (!item) return {playable:false, text:platformWorkIds.has(id) ? '前往平台' : '暂无线路'};
+  if (item.feature) return {playable:true, text:'正片可播'};
   const counts = [];
   if (item.episodes) counts.push(item.episodes + ' 集');
   if (item.issues) counts.push(item.issues + ' 期');

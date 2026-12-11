@@ -167,6 +167,8 @@ def install_catalogues(conn, path):
 
 
 def episode_summary(labels):
+    if labels == {"正片"}:
+        return {"feature": True, "other": 1}
     episodes, issues, collections, other = {}, set(), 0, 0
     for label in labels:
         episode = re.fullmatch(r"第(\d+)集([上下]?)", label)

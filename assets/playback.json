@@ -8298,5 +8298,23 @@
       "platform": "爱奇艺",
       "url": "https://www.iqiyi.com/a_19rrhfl651.html"
     }
+  ],
+  "adolescence-2025": [
+    {
+      "platform": "Netflix",
+      "url": "https://www.netflix.com/title/81756069"
+    }
+  ],
+  "the-day-of-the-jackal-2024": [
+    {
+      "platform": "Peacock",
+      "url": "https://www.peacocktv.com/watch-online/tv/the-day-of-the-jackal/5759152427317736112/seasons/1"
+    }
+  ],
+  "interstellar-2014": [
+    {
+      "platform": "Apple TV",
+      "url": "https://tv.apple.com/us/movie/interstellar/umc.cmc.1vrwat5k1ucm5k42q97ioqyq3"
+    }
   ]
 }

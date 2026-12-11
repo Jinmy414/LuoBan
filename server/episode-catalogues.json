@@ -51574,5 +51574,83 @@
       "https://bfikuncdn.com/20221031/ggDqT8se/index.m3u8",
       "https://bfikuncdn.com/20221031/CVYUwr4g/index.m3u8"
     ]
+  },
+  {
+    "work": "adolescence-2025",
+    "source": "modu",
+    "title": "混沌少年时",
+    "urls": [
+      "https://play.modujx11.com/20250313/Cg6XzYGV/index.m3u8",
+      "https://play.modujx11.com/20250313/Ol7VBRP9/index.m3u8",
+      "https://play.modujx11.com/20250313/lajfTvbH/index.m3u8",
+      "https://play.modujx11.com/20250313/pZcIhawL/index.m3u8"
+    ]
+  },
+  {
+    "work": "adolescence-2025",
+    "source": "ikun",
+    "title": "混沌少年时",
+    "urls": [
+      "https://bfikuncdn.com/20250313/mKHLDsN2/index.m3u8",
+      "https://bfikuncdn.com/20250313/eOZuBALF/index.m3u8",
+      "https://bfikuncdn.com/20250313/Xu4Az4FF/index.m3u8",
+      "https://bfikuncdn.com/20250313/y2hHR8Vp/index.m3u8"
+    ]
+  },
+  {
+    "work": "the-day-of-the-jackal-2024",
+    "source": "modu",
+    "title": "豺狼的日子",
+    "urls": [
+      "https://play.modujx16.com/20241110/dbGfjLAT/index.m3u8",
+      "https://play.modujx16.com/20241115/2CNLZBvA/index.m3u8",
+      "https://play.modujx16.com/20241115/F4YlpYYS/index.m3u8",
+      "https://play.modujx16.com/20241115/AaVu3VPk/index.m3u8",
+      "https://play.modujx16.com/20241115/1rN75ewd/index.m3u8",
+      "https://play.modujx16.com/20241201/tGgzsvo6/index.m3u8",
+      "https://play.modujx16.com/20241201/iqlMrIY9/index.m3u8",
+      "https://play.modujx16.com/20241201/DWoHEseP/index.m3u8",
+      "https://play.modujx16.com/20241210/HB7TESCD/index.m3u8",
+      "https://play.modujx16.com/20241213/AB2xtxoo/index.m3u8"
+    ]
+  },
+  {
+    "work": "the-day-of-the-jackal-2024",
+    "source": "ikun",
+    "title": "豺狼的日子",
+    "urls": [
+      "https://bfikuncdn.com/20241110/sVAldZMW/index.m3u8",
+      "https://bfikuncdn.com/20241115/OsestZJR/index.m3u8",
+      "https://bfikuncdn.com/20241115/0CohnT43/index.m3u8",
+      "https://bfikuncdn.com/20241115/0jzmKq0N/index.m3u8",
+      "https://bfikuncdn.com/20241115/wohWgdB9/index.m3u8",
+      "https://bfikuncdn.com/20241117/FWKL0yb2/index.m3u8",
+      "https://bfikuncdn.com/20241123/KT6DVxfD/index.m3u8",
+      "https://bfikuncdn.com/20241201/c0AMNrby/index.m3u8",
+      "https://bfikuncdn.com/20241210/OtB4h2Ri/index.m3u8",
+      "https://bfikuncdn.com/20241213/jfFU1JSc/index.m3u8"
+    ]
+  },
+  {
+    "work": "interstellar-2014",
+    "source": "ruyi",
+    "title": "星际穿越",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://cdn1.ryplay1.com/20240910/7770_9e6bd40f/index.m3u8"
+      }
+    ]
+  },
+  {
+    "work": "interstellar-2014",
+    "source": "modu",
+    "title": "星际穿越",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://play.modujx16.com/20241011/QFGRoztl/index.m3u8"
+      }
+    ]
   }
 ]

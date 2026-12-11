@@ -293,7 +293,11 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
   }).join('');
   const issues = labels.map(label => /^第(\d+)期(?:[上下])?$/.exec(label));
   const collectionCount = labels.filter(label => /合集|合辑/.test(label)).length;
-  if (issues.every(Boolean)) {
+  if (labels.length === 1 && labels[0] === '正片') {
+    room.querySelector('[data-count]').textContent = '电影正片';
+    room.querySelector('[data-pick-label]').textContent = '播放内容';
+    next.remove();
+  } else if (issues.every(Boolean)) {
     room.querySelector('[data-count]').textContent = '共 ' + new Set(issues.map(m => m[1])).size + ' 期';
     room.querySelector('[data-pick-label]').textContent = '选期';
     next.textContent = labels.some(label => /[上下]$/.test(label)) ? '下一段' : '下一期';
