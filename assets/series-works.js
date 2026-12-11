@@ -418,5 +418,31 @@ window.LUOBAN_SERIES_WORKS = [
     "sourceUrl": "https://www.paramountpictures.com/movies/interstellar",
     "comments": [],
     "userRatings": {}
+  },
+  {
+    "id": "yunchu-ling-2026",
+    "title": "云初令",
+    "aliases": [
+      "雲初令",
+      "Yunchu's Vengeance"
+    ],
+    "year": 2026,
+    "region": "中国",
+    "types": [
+      "国产剧",
+      "剧情",
+      "恋爱"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/yunchu-ling-2026.jpg",
+    "summary": "除夕夜，云初才知道丈夫为何娶她，也亲眼见到云家覆灭。一次次回到同一天后，她终于醒在了更早的中秋。这回，她有几个月的时间救下家人，也要弄清三皇子楚翊在那一夜究竟做了什么。虞书欣、张云龙主演，全剧 24 集。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "爱奇艺",
+    "sourceUrl": "https://www.iqiyi.com/a_1if5dqx9ksd.html",
+    "comments": [],
+    "userRatings": {}
   }
 ];

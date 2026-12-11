@@ -51652,5 +51652,37 @@
         "url": "https://play.modujx16.com/20241011/QFGRoztl/index.m3u8"
       }
     ]
+  },
+  {
+    "work": "yunchu-ling-2026",
+    "source": "modu",
+    "title": "云初令",
+    "urls": [
+      "https://play.modujx17.com/20261209/Ra2WizWI/index.m3u8",
+      "https://play.modujx17.com/20261209/xgI3JAJe/index.m3u8",
+      "https://play.modujx17.com/20261209/2Lh3eiO4/index.m3u8",
+      "https://play.modujx17.com/20261209/nmk0I7cx/index.m3u8",
+      "https://play.modujx17.com/20261209/zWI9fYqK/index.m3u8",
+      "https://play.modujx17.com/20261211/lSR1nD2j/index.m3u8",
+      "https://play.modujx17.com/20261211/VepQ6D0n/index.m3u8",
+      "https://play.modujx17.com/20261211/diM6mKc6/index.m3u8",
+      "https://play.modujx17.com/20261211/3l4Tdtgs/index.m3u8"
+    ]
+  },
+  {
+    "work": "yunchu-ling-2026",
+    "source": "ruyi",
+    "title": "云初令",
+    "urls": [
+      "https://svip.ryiplay18.com/20261209/17763_506cb86d/index.m3u8",
+      "https://svip.ryiplay18.com/20261209/17764_6156b6b8/index.m3u8",
+      "https://svip.ryiplay18.com/20261209/17765_02eee7e0/index.m3u8",
+      "https://svip.ryiplay18.com/20261209/17766_d724933e/index.m3u8",
+      "https://svip.ryiplay18.com/20261209/17767_1a6d06c3/index.m3u8",
+      "https://svip.ryiplay18.com/20261210/17858_33aa8e51/index.m3u8",
+      "https://svip.ryiplay18.com/20261210/17859_6f83c686/index.m3u8",
+      "https://svip.ryiplay18.com/20261211/17925_16acaf84/index.m3u8",
+      "https://svip.ryiplay18.com/20261211/17924_8a35a9be/index.m3u8"
+    ]
   }
 ]
