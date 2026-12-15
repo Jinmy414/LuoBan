@@ -51666,23 +51666,97 @@
       "https://play.modujx17.com/20261211/lSR1nD2j/index.m3u8",
       "https://play.modujx17.com/20261211/VepQ6D0n/index.m3u8",
       "https://play.modujx17.com/20261211/diM6mKc6/index.m3u8",
-      "https://play.modujx17.com/20261211/3l4Tdtgs/index.m3u8"
+      "https://play.modujx17.com/20261211/3l4Tdtgs/index.m3u8",
+      "https://play.modujx17.com/20261212/qBokgwqq/index.m3u8",
+      "https://play.modujx17.com/20261212/Z4u5nYli/index.m3u8",
+      "https://play.modujx17.com/20261213/SeBcaskq/index.m3u8",
+      "https://play.modujx17.com/20261213/2SbYwV0J/index.m3u8",
+      "https://play.modujx17.com/20261214/11j9uRTE/index.m3u8",
+      "https://play.modujx17.com/20261214/Y4ZxJ1mW/index.m3u8",
+      "https://play.modujx17.com/20261215/yuSe73lF/index.m3u8",
+      "https://play.modujx17.com/20261215/NOIQDjOY/index.m3u8"
     ]
   },
   {
     "work": "yunchu-ling-2026",
     "source": "ruyi",
     "title": "云初令",
-    "urls": [
-      "https://svip.ryiplay18.com/20261209/17763_506cb86d/index.m3u8",
-      "https://svip.ryiplay18.com/20261209/17764_6156b6b8/index.m3u8",
-      "https://svip.ryiplay18.com/20261209/17765_02eee7e0/index.m3u8",
-      "https://svip.ryiplay18.com/20261209/17766_d724933e/index.m3u8",
-      "https://svip.ryiplay18.com/20261209/17767_1a6d06c3/index.m3u8",
-      "https://svip.ryiplay18.com/20261210/17858_33aa8e51/index.m3u8",
-      "https://svip.ryiplay18.com/20261210/17859_6f83c686/index.m3u8",
-      "https://svip.ryiplay18.com/20261211/17925_16acaf84/index.m3u8",
-      "https://svip.ryiplay18.com/20261211/17924_8a35a9be/index.m3u8"
+    "episodes": [
+      {
+        "label": "第1集",
+        "url": "https://svip.ryiplay18.com/20261209/17763_506cb86d/index.m3u8"
+      },
+      {
+        "label": "第2集",
+        "url": "https://svip.ryiplay18.com/20261209/17764_6156b6b8/index.m3u8"
+      },
+      {
+        "label": "第3集",
+        "url": "https://svip.ryiplay18.com/20261209/17765_02eee7e0/index.m3u8"
+      },
+      {
+        "label": "第4集",
+        "url": "https://svip.ryiplay18.com/20261209/17766_d724933e/index.m3u8"
+      },
+      {
+        "label": "第5集",
+        "url": "https://svip.ryiplay18.com/20261209/17767_1a6d06c3/index.m3u8"
+      },
+      {
+        "label": "第6集",
+        "url": "https://svip.ryiplay18.com/20261210/17858_33aa8e51/index.m3u8"
+      },
+      {
+        "label": "第7集",
+        "url": "https://svip.ryiplay18.com/20261210/17859_6f83c686/index.m3u8"
+      },
+      {
+        "label": "第8集",
+        "url": "https://svip.ryiplay18.com/20261211/17925_16acaf84/index.m3u8"
+      },
+      {
+        "label": "第9集",
+        "url": "https://svip.ryiplay18.com/20261211/17924_8a35a9be/index.m3u8"
+      },
+      {
+        "label": "第10集",
+        "url": "https://svip.ryiplay18.com/20261212/18009_1261428e/index.m3u8"
+      },
+      {
+        "label": "第11集",
+        "url": "https://svip.ryiplay18.com/20261212/18008_1eccf03c/index.m3u8"
+      },
+      {
+        "label": "第12集",
+        "url": "https://svip.ryiplay18.com/20261213/18081_7f532014/index.m3u8"
+      },
+      {
+        "label": "第13集",
+        "url": "https://svip.ryiplay18.com/20261213/18082_b873f6eb/index.m3u8"
+      },
+      {
+        "label": "第14集",
+        "url": "https://svip.ryiplay18.com/20261214/18142_e16b860c/index.m3u8"
+      },
+      {
+        "label": "第15集",
+        "url": "https://svip.ryiplay18.com/20261214/18141_e3839cd3/index.m3u8"
+      },
+      {
+        "label": "第17集",
+        "url": "https://svip.ryiplay18.com/20261215/18217_ea358d32/index.m3u8"
+      }
+    ]
+  },
+  {
+    "work": "yunchu-ling-2026",
+    "source": "ikun",
+    "title": "云初令",
+    "episodes": [
+      {
+        "label": "第16集",
+        "url": "https://bfikuncdn.com/20261215/tcCaEe81/index.m3u8"
+      }
     ]
   }
 ]
