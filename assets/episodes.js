@@ -325,6 +325,8 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     hls = null,
     recorded = -1,
     hasPlayed = false,
+    lastPlayhead = 0,
+    castInterrupted = false,
     resume = 0,
     generation = 0,
     stopped = false,
@@ -339,7 +341,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     casting = bindEpisodeCasting(room, video, {
       current: () => entry && !episodeEmbedProviders[line.source] ? castItem(line, entry) : null,
       position: () => position() || resume,
-      shouldPlay: () => !preview.hidden ? !video.paused : true,
+      shouldPlay: () => !preview.hidden || !video.paused,
       prepareAirPlay() {
         if (!preview.hidden) preview.click();
       },
@@ -362,11 +364,6 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
           video.hidden = true;
           select(line, entry.label, seconds);
         }
-      },
-      next() {
-        if (missingBeforeNext || next.disabled) return false;
-        advance();
-        return true;
       }
     });
   }).catch(() => {});
@@ -377,12 +374,21 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
       b.type = 'button';
       b.className = 'studio-action';
       b.textContent = '重试本集';
-      b.onclick = () => start(line, entry.label, position() || resume);
+      b.onclick = () => choose(line, entry.label, position() || resume);
       feedback.append(' ', b);
     }
   }
+  function manualOnly() {
+    // Native controls can start casting before the optional sender script loads.
+    if (castInterrupted) return true;
+    if (casting) return casting.manualOnly;
+    return video.webkitCurrentPlaybackTargetIsWireless || video.remote?.state === 'connecting' || video.remote?.state === 'connected';
+  }
   function position() {
-    const time = casting?.position ?? (frame ? (youtubePlayer?.getCurrentTime?.() ?? 0) - clipStart : video.currentTime);
+    const remote = casting?.position;
+    if (remote != null) return remote;
+    if (!frame && manualOnly() && lastPlayhead && (video.error || video.ended || !video.currentTime)) return lastPlayhead;
+    const time = frame ? (youtubePlayer?.getCurrentTime?.() ?? 0) - clipStart : video.currentTime;
     return Number.isFinite(time) ? Math.max(0, Math.floor(time)) : 0;
   }
   function persist() {
@@ -427,6 +433,8 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
       if (!video.hidden) video.load();
     }
     hasPlayed = false;
+    lastPlayhead = 0;
+    castInterrupted = false;
     recorded = -1;
   }
   function stop() {
@@ -501,8 +509,13 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
   }
   function unavailable(token) {
     if (stopped || generation !== token || attaching || casting?.active) return;
+    clearTimeout(loadTimer);
+    if (!frame && manualOnly()) {
+      castInterrupted = true;
+      report('投屏播放中断，可重试本集或手动切换信号源。', true);
+      return;
+    }
     if (!navigator.onLine) {
-      clearTimeout(loadTimer);
       report('网络已断开，连接后可以重试。', true);
       return;
     }
@@ -522,6 +535,14 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     casting?.update();
     playLabel.textContent = '重新检测' + entry.label;
     report('本集信号源暂时无法播放，可以重新检测或选择其他集。');
+  }
+  function watchLoad(token) {
+    // The phone's readyState does not describe the TV's buffer.
+    loadTimer = setTimeout(() => {
+      if (stopped || token !== generation || video.readyState >= 2) return;
+      if (manualOnly()) report('如果电视没有画面，可重试本集。', true);
+      else unavailable(token);
+    }, 20000);
   }
   function rememberEmbeddedEpisode() {
     if (!accountId) return;
@@ -601,14 +622,14 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
       if (typeof video.webkitShowPlaybackTargetPicker === 'function' && video.canPlayType('application/vnd.apple.mpegurl')) {
         attaching = false;
         video.src = entry.url;
-        loadTimer = setTimeout(() => { if (video.readyState < 2) unavailable(token); }, 20000);
+        watchLoad(token);
         tryPlay(token);
         return;
       }
       const hasMediaSource = window.MediaSource || window.ManagedMediaSource;
       const Hls = hasMediaSource ? await loadHlsLibrary() : null;
       if (token !== generation || stopped) return;
-      loadTimer = setTimeout(() => { if (video.readyState < 2) unavailable(token); }, 20000);
+      watchLoad(token);
       if (!Hls?.isSupported()) {
         if (video.canPlayType('application/vnd.apple.mpegurl')) {
           attaching = false;
@@ -642,14 +663,18 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     }
   };
   video.onplaying = () => {
-    if (!attaching) {
+    if (!stopped && !attaching && !video.hidden) {
+      clearTimeout(loadTimer);
+      castInterrupted = false;
       hasPlayed = true;
       report('');
       persist();
     }
   };
   video.ontimeupdate = () => {
-    if (hasPlayed && !video.seeking && !video.paused && (recorded < 0 || Math.abs(video.currentTime - recorded) >= 15)) persist();
+    if (!hasPlayed || attaching || video.hidden || video.seeking || video.paused || video.ended || video.error) return;
+    if (video.currentTime > 0) lastPlayhead = Math.floor(video.currentTime);
+    if (recorded < 0 || Math.abs(video.currentTime - recorded) >= 15) persist();
   };
   video.onpause = () => {
     if (!stopped) persist();
@@ -658,7 +683,7 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     if (!attaching) persist();
   };
   video.onerror = () => {
-    if (video.error) unavailable(generation);
+    if (!video.hidden && video.error) unavailable(generation);
   };
   function choose(chosenLine, label, seconds) {
     if (casting?.active) {
@@ -706,7 +731,18 @@ function playEpisodes(work, catalogue, initialSource, initialLabel, initialSecon
     if (label) chooseEpisode(label);
   };
   video.onended = () => {
+    if (stopped || attaching || video.hidden || !hasPlayed || !video.ended || video.error) return;
     persist();
+    if (manualOnly()) {
+      // Ignore duplicate events even if the target disconnects before they arrive.
+      castInterrupted = true;
+      report('如果电视已停止播放，可重试本集或手动选集。', true);
+      return;
+    }
+    if (Number.isFinite(video.duration) && video.currentTime < video.duration - 2) {
+      report('播放提前结束，可重试本集。', true);
+      return;
+    }
     if (missingBeforeNext) report(missingBeforeNext + '，可手动选择后续集数。');
     else if (!next.disabled) advance();
   };

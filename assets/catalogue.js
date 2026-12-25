@@ -33,7 +33,7 @@ function loadRouteScript(name) {
     };
   });
   routeScripts.set(name, ready);
-  const versions = { episodes: '20261211', casting: '20261206' };
+  const versions = { episodes: '20261225-2', casting: '20261225-2' };
   script.src = 'assets/' + name + '.js?v=' + (versions[name] || '20261129');
   document.head.append(script);
   return ready;
