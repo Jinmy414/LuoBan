@@ -51758,5 +51758,49 @@
         "url": "https://bfikuncdn.com/20261215/tcCaEe81/index.m3u8"
       }
     ]
+  },
+  {
+    "work": "the-wandering-earth-2019",
+    "source": "ruyi",
+    "title": "流浪地球",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://cdn1.ryplay1.com/20240909/7654_11abb47d/index.m3u8"
+      }
+    ]
+  },
+  {
+    "work": "the-wandering-earth-2019",
+    "source": "feifan",
+    "title": "流浪地球",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://vip.ffzy-play.com/20221017/1736_ff8acb44/index.m3u8"
+      }
+    ]
+  },
+  {
+    "work": "the-wandering-earth-2-2023",
+    "source": "ruyi",
+    "title": "流浪地球2",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://cdn1.ryplay1.com/20240819/3166_b7c2b9f0/index.m3u8"
+      }
+    ]
+  },
+  {
+    "work": "the-wandering-earth-2-2023",
+    "source": "modu",
+    "title": "流浪地球2",
+    "episodes": [
+      {
+        "label": "正片",
+        "url": "https://play.modujx16.com/20240829/IoQP6k8a/index.m3u8"
+      }
+    ]
   }
 ]

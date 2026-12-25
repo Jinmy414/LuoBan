@@ -444,5 +444,67 @@ window.LUOBAN_SERIES_WORKS = [
     "sourceUrl": "https://www.iqiyi.com/a_1if5dqx9ksd.html",
     "comments": [],
     "userRatings": {}
+  },
+  {
+    "id": "the-wandering-earth-2019",
+    "title": "流浪地球",
+    "aliases": [
+      "流浪地球1",
+      "流浪地球 1",
+      "流浪地球一",
+      "流浪地球第一部",
+      "The Wandering Earth",
+      "The Wandering Earth 1"
+    ],
+    "year": 2019,
+    "region": "中国",
+    "types": [
+      "电影",
+      "科幻",
+      "冒险",
+      "剧情"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/the-wandering-earth-2019.jpg",
+    "summary": "地球靠上万座行星发动机驶离太阳系。经过木星时，大批发动机突然停机。偷偷溜出地下城的刘启和韩朵朵，开着外公的运输车加入了运送火石的救援队。郭帆执导，改编自刘慈欣同名小说。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "1905电影网",
+    "sourceUrl": "https://www.1905.com/mdb/film/2228651/",
+    "comments": [],
+    "userRatings": {}
+  },
+  {
+    "id": "the-wandering-earth-2-2023",
+    "title": "流浪地球2",
+    "aliases": [
+      "流浪地球 2",
+      "流浪地球Ⅱ",
+      "流浪地球二",
+      "流浪地球第二部",
+      "The Wandering Earth II",
+      "The Wandering Earth 2"
+    ],
+    "year": 2023,
+    "region": "中国",
+    "types": [
+      "电影",
+      "科幻",
+      "冒险",
+      "剧情"
+    ],
+    "rating": null,
+    "votes": 0,
+    "ratingSum": 0,
+    "poster": "",
+    "coverImage": "assets/covers/the-wandering-earth-2-2023.jpg",
+    "summary": "在地球启程之前，航天员刘培强加入了“移山计划”，工程师图恒宇却想在数字世界里给女儿完整的一生。从太空电梯遇袭到月球危机，两人的选择逐渐交汇。郭帆执导，吴京、刘德华、李雪健主演。",
+    "createdBy": "罗瓣社区",
+    "sourceName": "1905电影网",
+    "sourceUrl": "https://www.1905.com/mdb/film/2254191/",
+    "comments": [],
+    "userRatings": {}
   }
 ];
